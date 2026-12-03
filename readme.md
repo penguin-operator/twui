@@ -1,17 +1,45 @@
 # TWUI
-A terminal windowing user interface library in C.
+Terminal Windowing User Interface library in C, inspired by (N)Curses.
+Supports also [Odin](https://odin-lang.org), [Rust](https://rust-lang.org), [Zig](https://zig-lang.org), [Go](https://go.dev).
 
-# [Example](https://github.com/penguin-operator/twui/blob/master/test/test.c)
-```c name=test.c
+# [Examples](test/)
+
+```c
 #include <twui.h>
 
-int main(int argc, char **argv, char **envp)
-{
-	struct twin *root = twinit();
-	twprint(root, "Hello, World!\r\n");
-	char key;
-	while (twread(root, &key, 1), key != 'q');
-	twdel(root);
+int main() {
 	return 0;
+}
+```
+
+```odin
+package main
+
+import "twui"
+
+main :: proc () {
+}
+```
+
+```rust
+use twui;
+
+fn main() {
+}
+```
+
+```zig
+const twui = @import("twui");
+
+pub fn main() void {
+}
+```
+
+```go
+package main
+
+import "github.com/penguin-operator/twui"
+
+func main() {
 }
 ```

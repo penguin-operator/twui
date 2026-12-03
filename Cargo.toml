@@ -1,0 +1,8 @@
+[package]
+name = "twui"
+edition = "2024"
+version = "0.1.0"
+
+[lib]
+path = "src/twui.rs"
+crate-type = ["staticlib", "dylib"]

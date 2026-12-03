@@ -1,0 +1,8 @@
+- [ ] double-buffered per-window rendering
+- [ ] input only for focused window and its parents
+- [ ] `twscan` the `scanf`-like function and part of the inputsystem
+- [ ] bindings for:
+	- [ ] [odin](twui.odin)
+	- [ ] [rust](src/twui.rs)
+	- [ ] [go](twui.go)
+	- [ ] [zig](src/twui.zig)

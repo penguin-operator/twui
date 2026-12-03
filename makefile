@@ -8,6 +8,7 @@ LD_FLAGS := -shared
 AR_FLAGS := rcs
 
 all: ${lib} ${dll}
+	@rm -f $(obj)
 
 clean:
 	@rm -f $(obj) $(lib) $(dll)
@@ -25,9 +26,13 @@ $(dll): $(obj)
 	@ld $(LD_FLAGS) -o $@ $^
 
 test: $(lib) $(dll)
-	@echo "\e[1mBUILD\e[0m /tmp/test"
+	@echo "\e[1mBUILD DYNAMIC\e[0m /tmp/test"
 	@LD_RUN_PATH=./lib gcc -o /tmp/test test/test.c -Iinclude -Llib -ltwui || exit $$?
-	@gcc -o /tmp/test test/test.c -Iinclude -Llib -ltwui -static || exit $$?
-	@echo "\e[1mRUN\e[0m /tmp/test"
+	@echo "\e[1mRUN DYNAMIC\e[0m /tmp/test"
 	@LD_LIBRARY_PATH=./lib /tmp/test
+	@rm -f /tmp/test
+	@echo "\e[1mBUILD STATIC\e[0m /tmp/test"
+	@gcc -o /tmp/test test/test.c -Iinclude -Llib -ltwui -static || exit $$?
+	@echo "\e[1mRUN STATIC\e[0m /tmp/test"
+	@/tmp/test
 	@rm -f /tmp/test

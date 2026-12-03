@@ -1,1 +1,3 @@
-.vscode/
+.clangd
+Cargo.lock
+target/
